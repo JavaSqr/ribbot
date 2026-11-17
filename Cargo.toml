@@ -1,0 +1,17 @@
+[package]
+name = "ribbot"
+version = "0.1.0"
+edition = "2021"
+description = "Ribbot: a chess engine in Rust with a chaotic, gambit-loving Lichess bot"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# Tests run perft to depth 5, so debug builds must be fast too.
+[profile.dev]
+opt-level = 2
