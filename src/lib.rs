@@ -10,4 +10,5 @@ pub mod moves;
 pub mod rng;
 pub mod search;
 pub mod tt;
+pub mod uci;
 pub mod zobrist;
