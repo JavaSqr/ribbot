@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Ribbot from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+ExecStart=@HOME@/ribbot/deploy/update.sh

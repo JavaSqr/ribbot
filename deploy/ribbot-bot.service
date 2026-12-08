@@ -1,0 +1,19 @@
+[Unit]
+Description=Ribbot Lichess bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@HOME@/lichess-bot
+EnvironmentFile=/etc/ribbot/bot.env
+ExecStart=@HOME@/lichess-bot/venv/bin/python lichess-bot.py
+Restart=always
+RestartSec=30
+# SIGINT to lichess-bot only: it finishes the current game, then quits.
+KillSignal=SIGINT
+KillMode=mixed
+TimeoutStopSec=1800
+
+[Install]
+WantedBy=multi-user.target

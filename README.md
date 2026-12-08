@@ -76,3 +76,24 @@ UCI options: `Hash` (MB), `Chaos` (0-100), `OwnBook` (true/false).
 - Perft matches the published numbers for all six standard positions
   (start position to depth 6: 119,060,324 positions, about 31 million per second).
 - Search speed: about 4.6 million positions per second; depth 8 in 0.3 to 10 seconds.
+
+## Lichess bot
+
+Ribbot plays on Lichess through [lichess-bot](https://github.com/lichess-bot-devs/lichess-bot).
+The server setup lives in `deploy/`:
+
+| File | What it does |
+|---|---|
+| `setup.sh` | One-time setup on an Ubuntu server: Rust, lichess-bot, the token, systemd services |
+| `update.sh` | Every 5 minutes: pulls new commits, builds, runs the tests, restarts the bot |
+| `lichess-config.yml` | lichess-bot config (Chaos 35, own book, no pondering) |
+| `ribbot-*.service`, `ribbot-update.timer` | systemd units |
+
+```bash
+git clone https://github.com/JavaSqr/ribbot.git ~/ribbot
+bash ~/ribbot/deploy/setup.sh
+```
+
+The token is asked once and kept in `/etc/ribbot/bot.env`, never in the repository.
+A new version reaches the server only if its tests pass, and the bot restarts
+after the current game ends.
